@@ -1,0 +1,429 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+* {
+  font-family: 'Outfit', sans-serif;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #5f6FFF;
+  --primary-dark: #4a59f0;
+  --primary-light: #eef0ff;
+  --accent: #7c3aed;
+  --gradient: linear-gradient(135deg, #5f6FFF 0%, #7c3aed 100%);
+  --card-shadow: 0 4px 24px rgba(95, 111, 255, 0.10);
+  --card-hover-shadow: 0 12px 48px rgba(95, 111, 255, 0.20);
+
+  /* Light mode tokens */
+  --bg: #f8f9ff;
+  --bg-card: #ffffff;
+  --bg-subtle: #f1f5f9;
+  --text-primary: #1e1b4b;
+  --text-secondary: #64748b;
+  --border: #e2e8f0;
+  --border-card: #eef0ff;
+  --nav-bg: rgba(248, 249, 255, 0.92);
+  --input-bg: #ffffff;
+}
+
+/* Dark mode tokens */
+[data-theme="dark"] {
+  --bg: #0a0a14;
+  --bg-card: #13122a;
+  --bg-subtle: #1a1838;
+  --text-primary: #e8e8ff;
+  --text-secondary: #94a3b8;
+  --border: #252345;
+  --border-card: #252345;
+  --nav-bg: rgba(10, 10, 20, 0.95);
+  --input-bg: #1a1838;
+  --card-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+  --card-hover-shadow: 0 12px 48px rgba(95, 111, 255, 0.22);
+}
+
+/* Global dark mode background */
+[data-theme="dark"] body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+}
+[data-theme="dark"] .bg-white,
+[data-theme="dark"] .doctor-card,
+[data-theme="dark"] .why-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .testimonial-card {
+  background: var(--bg-card) !important;
+  border-color: var(--border-card) !important;
+}
+[data-theme="dark"] input,
+[data-theme="dark"] textarea,
+[data-theme="dark"] select {
+  background: var(--input-bg) !important;
+  color: var(--text-primary) !important;
+  border-color: var(--border) !important;
+}
+[data-theme="dark"] p,
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] li,
+[data-theme="dark"] span:not(.notif-badge) {
+  color: var(--text-primary);
+}
+[data-theme="dark"] .text-gray-600,
+[data-theme="dark"] .text-gray-500,
+[data-theme="dark"] .text-slate-500 {
+  color: var(--text-secondary) !important;
+}
+
+/* ── Smooth transitions ──────────────────────────────────────────────── */
+*, *::before, *::after {
+  transition: background-color 0.3s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+/* ── Premium scrollbar ───────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #5f6FFF44, #7c3aed44);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
+
+/* Nav Active */
+.active hr { display: block; }
+
+/* ── Header Banner ───────────────────────────────────────────────────── */
+.header {
+  background: linear-gradient(135deg, #5f6FFF 0%, #7c3aed 100%);
+  overflow: hidden;
+}
+
+/* ── Glass card effect ───────────────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+
+/* ── Doctor card ─────────────────────────────────────────────────────── */
+.doctor-card {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.35s ease;
+  box-shadow: var(--card-shadow);
+}
+.doctor-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* ── Speciality item ─────────────────────────────────────────────────── */
+.speciality-item {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+}
+.speciality-item:hover {
+  transform: translateY(-12px);
+}
+.speciality-item p {
+  transition: background 0.2s, color 0.2s;
+}
+.speciality-menu .active p,
+.speciality-menu p:hover {
+  background-color: var(--primary);
+  color: white;
+}
+
+/* ── Pulse dot animation ─────────────────────────────────────────────── */
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.5); }
+}
+.available-dot { animation: pulse-dot 2s ease-in-out infinite; }
+
+/* ── Fade in up animation ────────────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-in-up { animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+/* ── Slide in from left ─────────────────────────────────────────────── */
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+.slide-in-left { animation: slideInLeft 0.5s ease forwards; }
+
+/* ── Scale in ────────────────────────────────────────────────────────── */
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+.scale-in { animation: scaleIn 0.4s ease forwards; }
+
+/* ── Floating animation ──────────────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float { animation: float 3s ease-in-out infinite; }
+
+/* ── Shimmer loading ─────────────────────────────────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -468px 0; }
+  100% { background-position: 468px 0; }
+}
+.shimmer {
+  background: linear-gradient(to right, var(--bg-subtle) 8%, var(--border) 18%, var(--bg-subtle) 33%);
+  background-size: 800px 104px;
+  animation: shimmer 1.2s linear infinite;
+}
+
+/* ── Glow pulse ──────────────────────────────────────────────────────── */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(95, 111, 255, 0.3); }
+  50% { box-shadow: 0 0 0 12px rgba(95, 111, 255, 0); }
+}
+.glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
+
+/* ── Section headings ────────────────────────────────────────────────── */
+.section-title {
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: #1f2937;
+  text-align: center;
+  background: linear-gradient(135deg, #5f6FFF, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Primary button ──────────────────────────────────────────────────── */
+.btn-primary {
+  background: var(--gradient);
+  color: white;
+  border: none;
+  padding: 10px 28px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 4px 16px rgba(95, 111, 255, 0.35);
+  font-family: 'Outfit', sans-serif;
+  letter-spacing: 0.2px;
+}
+.btn-primary:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 28px rgba(95, 111, 255, 0.45);
+}
+.btn-primary:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+/* ── Outline button ──────────────────────────────────────────────────── */
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  padding: 8px 26px;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  font-family: 'Outfit', sans-serif;
+}
+.btn-outline:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(95, 111, 255, 0.3);
+}
+
+/* ── Why-choose card ─────────────────────────────────────────────────── */
+.why-card {
+  border-radius: 20px;
+  padding: 36px 30px;
+  background: var(--bg-card);
+  box-shadow: var(--card-shadow);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+  border-top: 4px solid transparent;
+  border: 1px solid var(--border-card);
+}
+.why-card:nth-child(1) { border-top-color: #5f6FFF; }
+.why-card:nth-child(2) { border-top-color: #7c3aed; }
+.why-card:nth-child(3) { border-top-color: #06b6d4; }
+.why-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* ── Stat counter cards ──────────────────────────────────────────────── */
+.stat-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--card-shadow);
+  text-align: center;
+  border: 1px solid var(--border-card);
+  border-bottom: 4px solid var(--primary);
+  transition: transform 0.3s ease;
+}
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+/* ── Contact form input ──────────────────────────────────────────────── */
+.contact-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  font-family: 'Outfit', sans-serif;
+}
+.contact-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(95, 111, 255, 0.1);
+}
+.contact-input::placeholder {
+  color: var(--text-secondary);
+  opacity: 0.6;
+}
+
+/* ── Testimonial card ────────────────────────────────────────────────── */
+.testimonial-card {
+  background: var(--bg-card);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--card-shadow);
+  border-left: 5px solid var(--primary);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-hover-shadow);
+}
+
+/* ── Hero gradient text ──────────────────────────────────────────────── */
+.hero-text-gradient {
+  background: linear-gradient(135deg, #fff 0%, #c7d2ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Notification badge ──────────────────────────────────────────────── */
+.notif-badge {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Mobile nav ──────────────────────────────────────────────────────── */
+.mobile-menu .active p {
+  background-color: var(--primary);
+  padding: 4px 8px;
+  color: white;
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+/* ── Grid doctor layout ──────────────────────────────────────────────── */
+@media (max-width: 1120px) {
+  .grids { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (max-width: 480px) {
+  .grids { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 900px) {
+  .overflow {
+    overflow-x: scroll;
+    white-space: nowrap;
+    width: 100%;
+    flex-direction: row;
+  }
+  .overflow p { padding: 8px; }
+  .speciality-menu { padding: 2px; }
+  .doctors-main { flex-direction: column; }
+}
+
+/* ── Footer ──────────────────────────────────────────────────────────── */
+.footer-bg {
+  background: linear-gradient(160deg, #1e1b4b 0%, #312e81 50%, #1e1b4b 100%);
+}
+
+/* ── App root dark mode ──────────────────────────────────────────────── */
+[data-theme="dark"] #root > div {
+  background-color: var(--bg);
+}
+[data-theme="dark"] #root {
+  background-color: var(--bg);
+}
+
+/* Search bar dark mode */
+[data-theme="dark"] .search-bar {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+/* Speciality pill dark mode */
+[data-theme="dark"] .speciality-pill {
+  background: var(--bg-card);
+  border-color: var(--border);
+  color: var(--text-primary);
+}
+
+/* Nearby doctor card dark */
+[data-theme="dark"] .nearby-card {
+  background: var(--bg-card);
+  border-color: var(--border-card);
+}
+
+/* Dark mode NavBar */
+[data-theme="dark"] .navbar-wrapper {
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+/* ── Selection color ─────────────────────────────────────────────────── */
+::selection {
+  background: rgba(95, 111, 255, 0.2);
+  color: #1e1b4b;
+}
+
+/* ── Focus ring ──────────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Smooth page scrolling ───────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Leaflet map fixes for dark mode ─────────────────────────────────── */
+[data-theme="dark"] .leaflet-popup-content-wrapper {
+  background: var(--bg-card) !important;
+  color: var(--text-primary) !important;
+}
+[data-theme="dark"] .leaflet-popup-tip {
+  background: var(--bg-card) !important;
+}
